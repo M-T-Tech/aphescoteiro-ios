@@ -96,6 +96,25 @@ extension View {
             .toolbarColorScheme(.dark, for: .navigationBar)
     }
 
+    /// Acabamento das abas: o conteúdo some suavemente antes da tab bar flutuante
+    /// (em vez de passar por trás dela) e ganha um respiro no fim da rolagem.
+    func tabBarEdgeFade() -> some View {
+        self
+            .contentMargins(.bottom, Spacing.xl, for: .scrollContent)
+            .overlay(alignment: .bottom) {
+                LinearGradient(
+                    stops: [
+                        .init(color: AppColor.background.opacity(0), location: 0),
+                        .init(color: AppColor.background, location: 0.3),
+                    ],
+                    startPoint: .top, endPoint: .bottom
+                )
+                .frame(height: Spacing.xl)
+                .ignoresSafeArea(edges: .bottom)
+                .allowsHitTesting(false)
+            }
+    }
+
     func screenBackground() -> some View {
         background(AppColor.background.ignoresSafeArea())
     }

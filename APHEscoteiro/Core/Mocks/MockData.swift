@@ -21,9 +21,8 @@ enum MockData {
              name: "Ana Paula Ribeiro",
              email: email,
              phone: "(11) 98765-4321",
-             profession: "Enfermeira",
-             professionalRegistry: "COREN-SP 123.456",
-             scoutGroup: "Grupo Escoteiro 42º Tupã")
+             scoutGroup: "Grupo Escoteiro 42º Tupã",
+             aphStatus: .trainee)
     }
 
     private static func day(_ offset: Int, hour: Int = 8) -> Date {

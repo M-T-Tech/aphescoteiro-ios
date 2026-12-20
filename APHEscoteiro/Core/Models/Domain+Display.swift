@@ -2,6 +2,29 @@ import Foundation
 
 // Rótulos em português e ícones usados pelos Presenters.
 
+extension APHStatus {
+    var label: String {
+        switch self {
+        case .trainee: "Em estágio de APH"
+        case .certified: "APH habilitado"
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .trainee: "graduationcap.fill"
+        case .certified: "checkmark.seal.fill"
+        }
+    }
+
+    var tone: BadgeTone {
+        switch self {
+        case .trainee: .warning
+        case .certified: .success
+        }
+    }
+}
+
 extension ActivityStatus {
     var label: String {
         switch self {

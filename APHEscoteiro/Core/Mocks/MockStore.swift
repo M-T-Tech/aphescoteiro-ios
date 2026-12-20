@@ -35,8 +35,14 @@ actor MockStore {
     }
 }
 
+/// Atraso simulado dos Workers de mock. Por padrão é curto (~10% do valor) para o app
+/// ficar ágil no dia a dia; passe `-slowNetwork` nos argumentos do scheme para simular
+/// rede de acampamento e testar os estados de carregamento.
 enum MockLatency {
+    static let factor: Double = ProcessInfo.processInfo.arguments.contains("-slowNetwork") ? 1 : 0.1
+
     static func wait(_ range: ClosedRange<Int> = 350...800) async throws {
-        try await Task.sleep(for: .milliseconds(Int.random(in: range)))
+        let milliseconds = Double(Int.random(in: range)) * factor
+        try await Task.sleep(for: .milliseconds(Int(milliseconds)))
     }
 }

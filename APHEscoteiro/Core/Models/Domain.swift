@@ -10,13 +10,19 @@ struct User: Codable, Hashable, Identifiable, Sendable {
     let name: String
     let email: String
     let phone: String?
-    /// Ex.: "Enfermeira", "Socorrista", "Médico".
-    let profession: String
-    /// Registro profissional (COREN, CRM, certificação de socorrista).
-    let professionalRegistry: String?
     let scoutGroup: String?
+    /// Situação no APH: em estágio ou habilitado. Opcional no JSON para não quebrar
+    /// enquanto o backend não envia o campo (ausente = habilitado).
+    let aphStatus: APHStatus?
 
     var firstName: String { name.split(separator: " ").first.map(String.init) ?? name }
+}
+
+enum APHStatus: String, Codable, Sendable {
+    /// Ainda em estágio supervisionado de APH.
+    case trainee
+    /// Estágio concluído; atua sem supervisão.
+    case certified
 }
 
 struct AuthTokens: Codable, Hashable, Sendable {

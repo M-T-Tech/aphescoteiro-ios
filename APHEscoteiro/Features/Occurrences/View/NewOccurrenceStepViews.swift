@@ -117,7 +117,7 @@ struct IdentificationStepView: View {
         if let error = viewController.activitiesError {
             Text(error).font(.subheadline).foregroundStyle(AppColor.alert)
         } else if viewController.activityOptions.isEmpty {
-            Text("Você não está aprovado em nenhuma atividade ativa. Atendimentos só podem ser registrados em atividades autorizadas.")
+            Text("Nenhuma atividade em andamento na qual você esteja aprovado. Atendimentos só podem ser registrados durante a atividade.")
                 .font(.subheadline)
                 .foregroundStyle(AppColor.textSecondary)
         } else {

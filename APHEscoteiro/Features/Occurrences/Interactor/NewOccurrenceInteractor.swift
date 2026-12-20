@@ -90,9 +90,10 @@ final class NewOccurrenceInteractor: NewOccurrenceBusinessLogic {
         var activities: [Activity] = []
         var activitiesError: Error?
         do {
+            // Atendimentos só podem ser registrados em atividades em andamento.
             activities = try await activitiesWorker.fetchActivities(scope: .mine)
-                .filter { $0.isApproved && $0.status != .finished }
-                .sorted { ($0.status == .inProgress ? 0 : 1, $0.startsAt) < ($1.status == .inProgress ? 0 : 1, $1.startsAt) }
+                .filter { $0.isApproved && $0.status == .inProgress }
+                .sorted { $0.startsAt < $1.startsAt }
         } catch {
             activitiesError = error
         }
@@ -102,8 +103,8 @@ final class NewOccurrenceInteractor: NewOccurrenceBusinessLogic {
                 form.activityID = nil
             }
             if form.activityID == nil {
-                form.activityID = activities.first(where: { $0.status == .inProgress })?.id
-                    ?? (activities.count == 1 ? activities.first?.id : nil)
+                // Com uma única atividade em andamento, ela já vem selecionada.
+                form.activityID = activities.count == 1 ? activities.first?.id : nil
             }
             form.activityName = activities.first(where: { $0.id == form.activityID })?.name
         }

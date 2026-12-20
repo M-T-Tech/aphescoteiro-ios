@@ -16,7 +16,7 @@ final class NewOccurrencePresenter: NewOccurrencePresentationLogic {
     func presentLoad(response: NewOccurrence.Load.Response) {
         let options = response.activities.map {
             NewOccurrence.ActivityOption(id: $0.id, name: $0.name,
-                                         detail: "\($0.status.label) • \(DateText.range($0.startsAt, $0.endsAt))")
+                                         detail: "\($0.location) • \(DateText.range($0.startsAt, $0.endsAt))")
         }
         let notice = response.restoredDraft
             ? "Recuperamos um atendimento não enviado. Revise os dados antes de enviar."

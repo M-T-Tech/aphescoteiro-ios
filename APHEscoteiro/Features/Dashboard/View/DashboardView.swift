@@ -16,7 +16,8 @@ struct DashboardView: View {
             }
         }
         .screenBackground()
-        .toolbar(.hidden, for: .navigationBar)
+        // Barra azul-marinho sem título: pinta a área da status bar e deixa o texto do relógio branco.
+        .aphNavigationBar("")
         .onAppear { viewController.onAppear() }
         .onChange(of: coordinator.occurrencesVersion) {
             Task { await viewController.refresh() }
@@ -54,10 +55,16 @@ struct DashboardView: View {
             AppLogo(size: 48)
         }
         .padding(.horizontal, Spacing.lg)
-        .padding(.top, Spacing.lg)
+        .padding(.top, Spacing.xs)
         .padding(.bottom, Spacing.xl)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(AppColor.headerGradient.ignoresSafeArea(edges: .top))
+        .background(
+            LinearGradient(colors: [AppColor.navy, AppColor.navyLight], startPoint: .top, endPoint: .bottom)
+        )
+        // Continua o azul para cima: no "puxar para atualizar" não aparece faixa clara.
+        .background(alignment: .top) {
+            AppColor.navy.frame(height: 600).offset(y: -600)
+        }
     }
 
     private func stats(_ stats: [Dashboard.Stat]) -> some View {

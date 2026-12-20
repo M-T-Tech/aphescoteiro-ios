@@ -15,12 +15,12 @@ final class ParticipantSearchViewController: ParticipantSearchDisplayLogic {
     @ObservationIgnored var interactor: ParticipantSearchBusinessLogic?
     @ObservationIgnored private var searchTask: Task<Void, Never>?
 
-    /// Debounce de 350 ms para não consultar a cada tecla.
+    /// Debounce de 250 ms para não consultar a cada tecla.
     func queryDidChange() {
         searchTask?.cancel()
         let request = ParticipantSearch.Search.Request(query: query)
         searchTask = Task { [weak self] in
-            try? await Task.sleep(for: .milliseconds(350))
+            try? await Task.sleep(for: .milliseconds(250))
             guard !Task.isCancelled else { return }
             await self?.interactor?.search(request: request)
         }

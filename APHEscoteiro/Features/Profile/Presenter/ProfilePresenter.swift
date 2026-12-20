@@ -47,10 +47,10 @@ final class ProfilePresenter: ProfilePresentationLogic {
     private func content(for user: User, hasDraft: Bool) -> Profile.Content {
         var details = [Profile.Detail(icon: "envelope.fill", label: "E-mail", value: user.email)]
         if let phone = user.phone { details.append(.init(icon: "phone.fill", label: "Telefone", value: phone)) }
-        if let registry = user.professionalRegistry {
-            details.append(.init(icon: "checkmark.seal.fill", label: "Registro profissional", value: registry))
-        }
         if let group = user.scoutGroup { details.append(.init(icon: "flag.fill", label: "Grupo escoteiro", value: group)) }
+
+        let status = user.aphStatus ?? .trainee
+        details.append(.init(icon: status.icon, label: "Situação no APH", value: status.label))
 
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—"
@@ -58,8 +58,9 @@ final class ProfilePresenter: ProfilePresentationLogic {
         return Profile.Content(
             name: user.name,
             initials: user.name.initials,
-            profession: user.profession,
-            registry: user.professionalRegistry,
+            aphStatusText: status.label,
+            aphStatusIcon: status.icon,
+            aphStatusTone: status.tone,
             details: details,
             appVersion: "Versão \(version) (\(build))",
             logoutWarning: hasDraft

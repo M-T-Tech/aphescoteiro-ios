@@ -77,12 +77,7 @@ struct ProfileView: View {
             Text(content.name)
                 .font(.title3.weight(.bold))
                 .foregroundStyle(.white)
-            Text(content.profession)
-                .font(.subheadline)
-                .foregroundStyle(.white.opacity(0.85))
-            if let registry = content.registry {
-                StatusBadge(text: registry, tone: .info, icon: "checkmark.seal.fill")
-            }
+            StatusBadge(text: content.aphStatusText, tone: content.aphStatusTone, icon: content.aphStatusIcon)
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, Spacing.xl)

@@ -17,8 +17,9 @@ enum Profile {
     struct Content {
         let name: String
         let initials: String
-        let profession: String
-        let registry: String?
+        let aphStatusText: String
+        let aphStatusIcon: String
+        let aphStatusTone: BadgeTone
         let details: [Detail]
         let appVersion: String
         let logoutWarning: String?

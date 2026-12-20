@@ -104,30 +104,35 @@ struct MainTabView: View {
                 DashboardRouter.makeDashboard(container: container).withAppRoutes()
             }
             .tabItem { Label("Início", systemImage: "house.fill") }
+            .tabBarEdgeFade()
             .tag(AppTab.home)
 
             NavigationStack {
                 ActivitiesRouter.makeList(container: container).withAppRoutes()
             }
             .tabItem { Label("Atividades", systemImage: "tent.fill") }
+            .tabBarEdgeFade()
             .tag(AppTab.activities)
 
             NavigationStack {
                 ParticipantsRouter.makeSearch(container: container).withAppRoutes()
             }
             .tabItem { Label("Buscar", systemImage: "magnifyingglass") }
+            .tabBarEdgeFade()
             .tag(AppTab.search)
 
             NavigationStack {
                 OccurrencesRouter.makeList(container: container).withAppRoutes()
             }
             .tabItem { Label("Ocorrências", systemImage: "cross.case.fill") }
+            .tabBarEdgeFade()
             .tag(AppTab.occurrences)
 
             NavigationStack {
                 ProfileRouter.makeProfile(container: container).withAppRoutes()
             }
             .tabItem { Label("Perfil", systemImage: "person.crop.circle.fill") }
+            .tabBarEdgeFade()
             .tag(AppTab.profile)
         }
         .tint(AppColor.navy)
